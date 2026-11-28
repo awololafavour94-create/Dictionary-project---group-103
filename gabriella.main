@@ -1,0 +1,53 @@
+# ENGLISH TO TIV DICTIONARY
+
+tiv_dictionary = {
+    "water": "Mnger",
+    "sun": "Ikyua",
+    "moon": "Ikyav",
+    "person": "Or",
+    "man": "Ter",
+    "woman": "Ya",
+    "child": "Wan",
+    "farm": "Usha",
+    "yam": "Abur",
+    "food": "Ishima",
+    "house": "Ityo",
+    "father": "Toru",
+    "mother": "Nyian",
+    "dog": "Ugbema",
+    "goat": "Igbem",
+    "bird": "Ikyor",
+    "fire": "Inya",
+    "road": "Inja",
+    "tree": "Ityu",
+    "friend": "Or u dedoo"
+}
+
+while True:
+    print("\n===== ENGLISH TO TIV DICTIONARY =====")
+
+    english_word = input("Enter an English word: ").lower().strip()
+
+    if english_word in tiv_dictionary:
+        print("Tiv Translation:", tiv_dictionary[english_word])
+
+    else:
+        print("Sorry, this word is not in the dictionary.")
+
+        answer = input("Would you like to add this word? (yes/no): ").lower()
+
+        if answer == "yes":
+            tiv_word = input("Enter the Tiv translation: ")
+            tiv_dictionary[english_word] = tiv_word
+            print("New word added successfully!")
+
+    repeat = input("\nWould you like to translate another word? (yes/no): ").lower()
+
+    if repeat == "yes":
+        print("You can enter another word.")
+    elif repeat == "no":
+        print("Thank you for using the Tiv Dictionary!")
+        break
+    else:
+        print("Invalid response. Goodbye!")
+        break
