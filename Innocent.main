@@ -1,0 +1,59 @@
+# Name: Innocent favour etuk
+# Matric Number: BHU/26/04/09/0045
+# GitHub Username: Zerah17
+
+print("WELCOME TO THE ENGLISH TO IBIBIO DICTIONARY")
+
+ibibio = {
+    "hello": "Mọkọ",
+    "goodbye": "Ka idem",
+    "thank you": "Sọsọñọ",
+    "please": "Mbọk",
+    "yes": "Ee",
+    "no": "I-yọ",
+    "water": "Mmọn",
+    "food": "Udia",
+    "book": "N̄wed",
+    "school": "Ufọk ẹkọ",
+    "house": "Ufọk",
+    "love": "Imọ",
+    "friend": "Ufan",
+    "mother": "Eka",
+    "father": "Ete",
+    "good": "Mfon",
+    "bad": "Idịghe mfon",
+    "beautiful": "Edi mfon",
+    "morning": "Ututu",
+    "night": "Mbubreyo"
+}
+
+while True:
+    print("\nSelect a language:")
+    print("1. Ibibio")
+    print("Type STOP to exit")
+
+    choice = input("Choose a language: ").lower()
+
+    if choice == "stop":
+        print("Thank you for using our dictionary!")
+        break
+
+    elif choice == "1":
+        print("\nEnglish to Ibibio selected")
+
+        word = input("Enter an English word: ").lower()
+
+        if word == "stop":
+            print("Thank you for using our dictionary!")
+            break
+
+        elif word in ibibio:
+            print("Ibibio translation:", ibibio[word])
+
+        else:
+            print("Sorry, word not available in the dictionary.")
+
+    else:
+        print("Invalid choice! Please select 1.")
+
+print("Program ended.")
