@@ -1,0 +1,65 @@
+# ==========================================
+# HYAM LANGUAGE TRANSLATION DICTIONARY
+# ==========================================
+# Name: Bethel Bитrus Kpeiknom
+# Matric Number: BHU/26/04/09/0084
+# ==========================================
+
+print("KYAAM HYAMMA TAA JABA")
+
+hyam = {
+    # Original 12 words
+    "hello": "Ruing",
+    "goodbye": "Nda yi",
+    "thank you": "Nda cek",
+    "please": "Kaa cek",
+    "yes": "Haa",
+    "no": "Kpaa",
+    "water": "Titaan",
+    "food": "Nyam",
+    "book": "Saar",
+    "school": "Haar kyaam",
+    "house": "Haar",
+    "love": "Sim",
+
+    # Additional 8 words
+    "father": "kike",
+    "king": "Kpop",
+    "sun": "Nom",
+    "come here": "Bam nye",
+    "matches": "Ashana",
+    "friend": "Ndwak",
+    "today": "Ryai",
+    "child": "sewye"
+}
+
+while True:
+    print("\nSelect a language:")
+    print("1. Hyam")
+    print("Type STOP to exit")
+
+    choice = input("Choose a language: ").strip().lower()
+
+    if choice == "stop":
+        print("Thank you for using the dictionary!")
+        break
+
+    elif choice == "1" or choice == "hyam":
+        print("\nEnglish to Hyam selected")
+
+        word = input("Enter an English word: ").strip().lower()
+
+        if word == "stop":
+            print("Thank you!")
+            break
+
+        elif word in hyam:
+            print("Hyam translation:", hyam[word])
+
+        else:
+            print("Sorry, this word is not in the dictionary.")
+
+    else:
+        print("Invalid choice. Please select 1 or Hyam.")
+
+print("Program ended.")
