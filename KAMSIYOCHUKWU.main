@@ -1,5 +1,4 @@
-# igbo_translations.py
-# Interactive English -> Igbo translator
+import tkinter as tk
 
 igbo_dict = {
     "hello": "ndewo",
@@ -25,40 +24,64 @@ igbo_dict = {
 }
 
 
-def show_available_words():
-    """Display all English words that have an Igbo translation."""
-    print("Available words:")
-    for word in igbo_dict:
-        print(f" - {word}")
+def translate():
+    word = entry.get().strip().lower()
+
+    if word in igbo_dict:
+        result_label.config(text=igbo_dict[word])
+    else:
+        result_label.config(text="Word not found")
 
 
-def get_igbo(word):
-    """Return the Igbo translation of an English word, or None if not found."""
-    return igbo_dict.get(word.strip().lower())
+# Create main window
+window = tk.Tk()
+window.title("English to Igbo Dictionary")
+window.geometry("400x300")
+window.configure(bg="lightblue")
 
+# Heading
+heading = tk.Label(
+    window,
+    text="ENGLISH TO IGBO DICTIONARY",
+    font=("Arial", 16, "bold"),
+    bg="lightblue"
+)
+heading.pack(pady=20)
 
-def main():
-    print("=== English to Igbo Translator ===\n")
-    show_available_words()
-    print("\nType a word from the list to see its Igbo translation.")
-    print("Type 'quit' to exit.\n")
+# Input
+tk.Label(
+    window,
+    text="Enter an English word:",
+    font=("Arial", 12),
+    bg="lightblue"
+).pack()
 
-    while True:
-        word = input("Enter a word: ").strip()
+entry = tk.Entry(window, font=("Arial", 12), width=25)
+entry.pack(pady=10)
 
-        if word.lower() == "quit":
-            print("Goodbye!")
-            break
+# Translate button
+tk.Button(
+    window,
+    text="Translate",
+    font=("Arial", 12, "bold"),
+    command=translate
+).pack(pady=10)
 
-        if not word:
-            continue
+# Result
+tk.Label(
+    window,
+    text="Igbo Translation:",
+    font=("Arial", 12),
+    bg="lightblue"
+).pack(pady=10)
 
-        translation = get_igbo(word)
-        if translation:
-            print(f"'{word}' in Igbo is: {translation}\n")
-        else:
-            print(f"Sorry, '{word}' is not in the dictionary. Try one from the list.\n")
+result_label = tk.Label(
+    window,
+    text="",
+    font=("Arial", 16, "bold"),
+    bg="lightblue"
+)
+result_label.pack()
 
-
-if __name__ == "__main__":
-    main()
+# Run application
+window.mainloop()
