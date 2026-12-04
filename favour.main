@@ -1,4 +1,7 @@
-# English to Yoruba Dictionary
+import tkinter as tk
+from tkinter import messagebox
+
+# ENGLISH TO YORUBA DICTIONARY
 
 yoruba_dictionary = {
     "hello": "Bawo",
@@ -23,33 +26,129 @@ yoruba_dictionary = {
     "go": "Lo"
 }
 
-while True:
-    print("\n===== YORUBA DICTIONARY =====")
+# TRANSLATION FUNCTION
 
-    word = input("Enter an English word: ").lower().strip()
+def translate_word():
+    word = word_entry.get().lower().strip()
+
+    if word == "":
+        messagebox.showwarning(
+            "Input Error",
+            "Please enter an English word."
+        )
+        return
 
     if word in yoruba_dictionary:
-        print("Yoruba translation:", yoruba_dictionary[word])
-
+        result_label.config(
+            text=yoruba_dictionary[word],
+            fg="green"
+        )
     else:
-        print("Word not found in the dictionary.")
+        result_label.config(
+            text="Word not found!",
+            fg="red"
+        )
 
-        add_word = input("Do you want to add this word? (yes/no): ").lower().strip()
+# CLEAR FUNCTION
 
-        if add_word == "yes":
-            translation = input("Enter the Yoruba translation: ")
-            yoruba_dictionary[word] = translation
-            print("Word successfully added!")
+def clear_text():
+    word_entry.delete(0, tk.END)
+    result_label.config(
+        text="Translation appears here",
+        fg="black"
+    )
 
-    choice = input("\nDo you want to translate another word? (yes/no): ").lower().strip()
+# CREATE MAIN WINDOW
 
-    if choice == "yes":
-        continue
+window = tk.Tk()
+window.title("NAIJA TRANSLATION")
+window.geometry("500x450")
+window.resizable(False, False)
+window.config(bg="#e8f0e8")
 
-    elif choice == "no":
-        print("Thank you for using the Yoruba Dictionary!")
-        break
+# HEADING
 
-    else:
-        print("Invalid choice. Program ended.")
-        break
+title_label = tk.Label(
+    window,
+    text="NAIJA TRANSLATION",
+    font=("Arial", 22, "bold"),
+    bg="#e8f0e8",
+    fg="darkgreen"
+)
+title_label.pack(pady=20)
+
+# LANGUAGE DISPLAY
+
+language_label = tk.Label(
+    window,
+    text="English to Yoruba Dictionary",
+    font=("Arial", 13, "bold"),
+    bg="#e8f0e8"
+)
+language_label.pack(pady=10)
+
+# INPUT SECTION
+
+input_label = tk.Label(
+    window,
+    text="Enter an English Word:",
+    font=("Arial", 12),
+    bg="#e8f0e8"
+)
+input_label.pack(pady=5)
+
+word_entry = tk.Entry(
+    window,
+    font=("Arial", 14),
+    width=30
+)
+word_entry.pack(pady=10)
+
+# TRANSLATION RESULT
+
+result_title = tk.Label(
+    window,
+    text="Translated Yoruba Word:",
+    font=("Arial", 12, "bold"),
+    bg="#e8f0e8"
+)
+result_title.pack(pady=10)
+
+result_label = tk.Label(
+    window,
+    text="Translation appears here",
+    font=("Arial", 16, "bold"),
+    bg="white",
+    fg="black",
+    width=30,
+    height=2
+)
+result_label.pack(pady=5)
+
+# TRANSLATE BUTTON
+
+translate_button = tk.Button(
+    window,
+    text="TRANSLATE",
+    command=translate_word,
+    font=("Arial", 12, "bold"),
+    bg="darkgreen",
+    fg="white",
+    width=20
+)
+translate_button.pack(pady=15)
+
+# CLEAR BUTTON
+
+clear_button = tk.Button(
+    window,
+    text="CLEAR",
+    command=clear_text,
+    font=("Arial", 11),
+    width=15
+)
+clear_button.pack(pady=5)
+
+# RUN APPLICATION
+
+window.mainloop()
