@@ -1,65 +1,97 @@
-# ==========================================
-# HYAM LANGUAGE TRANSLATION DICTIONARY
-# ==========================================
-# Name: Bethel Bитrus Kpeiknom
-# Matric Number: BHU/26/04/09/0084
-# ==========================================
+import tkinter as tk
+from tkinter import ttk
 
-print("KYAAM HYAMMA TAA JABA")
-
-hyam = {
-    # Original 12 words
-    "hello": "Ruing",
-    "goodbye": "Nda yi",
-    "thank you": "Nda cek",
-    "please": "Kaa cek",
-    "yes": "Haa",
-    "no": "Kpaa",
-    "water": "Titaan",
-    "food": "Nyam",
-    "book": "Saar",
-    "school": "Haar kyaam",
-    "house": "Haar",
-    "love": "Sim",
-
-    # Additional 8 words
-    "father": "kike",
-    "king": "Kpop",
-    "sun": "Nom",
-    "come here": "Bam nye",
-    "matches": "Ashana",
-    "friend": "Ndwak",
-    "today": "Ryai",
-    "child": "sewye"
+translations = {
+    "Hyam": {
+        "hello": "O hai",
+        "good morning": "Chirchi ndo",
+        "thank you": "Sosongo",
+        "please": "N beg",
+        "love": "Sim",
+        "food": "Ngyi",
+        "water": "Titaan",
+        "house": "Ufok",
+        "mother": "Nna",
+        "father": "Daa",
+        "friend": "Cen",
+        "money": "Okuk",
+        "school": "Ufok nwed",
+        "book": "Nwed",
+        "dog": "Wegyo",
+        "goat": "Dzo",
+        "sun": "Rii",
+        "moon": "Fe",
+        "rain": "Wop",
+        "peace": "Emem"
+    }
 }
 
-while True:
-    print("\nSelect a language:")
-    print("1. Hyam")
-    print("Type STOP to exit")
+def translate():
+    lang = language_var.get()
+    word = entry_word.get().strip().lower()
 
-    choice = input("Choose a language: ").strip().lower()
+    if lang == "Select Language":
+        result_label.config(text="Please select a language first", fg="#C0392B")
+        return
+    if word == "" or word == "enter word":
+        result_label.config(text="Please enter a word", fg="#C0392B")
+        return
 
-    if choice == "stop":
-        print("Thank you for using the dictionary!")
-        break
-
-    elif choice == "1" or choice == "hyam":
-        print("\nEnglish to Hyam selected")
-
-        word = input("Enter an English word: ").strip().lower()
-
-        if word == "stop":
-            print("Thank you!")
-            break
-
-        elif word in hyam:
-            print("Hyam translation:", hyam[word])
-
-        else:
-            print("Sorry, this word is not in the dictionary.")
-
+    translated = translations[lang].get(word)
+    if translated:
+        result_label.config(text=translated, fg="#0B6B3A")
     else:
-        print("Invalid choice. Please select 1 or Hyam.")
+        result_label.config(text="Word not in list. Try: hello, love, water...", fg="#C0392B")
 
-print("Program ended.")
+# Window
+root = tk.Tk()
+root.title("NAIJA TRANSLATION")
+root.geometry("430x420")
+root.configure(bg="#FFF8E7")
+root.resizable(False, False)
+
+# Top header - green like Naija flag
+header = tk.Frame(root, bg="#008751", height=70)
+header.pack(fill="x")
+title_label = tk.Label(header, text="🇳🇬  NAIJA TRANSLATIONS", font=("Arial", 18, "bold"), bg="#008751", fg="white")
+title_label.pack(pady=18)
+
+subtitle = tk.Label(root, text="English  →  Hyam", font=("Arial", 11, "italic"), bg="#FFF8E7", fg="#555555")
+subtitle.pack(pady=(12, 5))
+
+# Card frame in the middle
+card = tk.Frame(root, bg="white", bd=1, relief="solid")
+card.pack(padx=30, pady=10, fill="x")
+
+# Dropdown
+tk.Label(card, text="Select Language", font=("Arial", 10, "bold"), bg="white", fg="#333333").pack(pady=(15, 2))
+language_var = tk.StringVar(value="Select Language")
+language_menu = ttk.Combobox(card, textvariable=language_var, values=list(translations.keys()), state="readonly", font=("Arial", 12), width=22, justify="center")
+language_menu.pack(pady=5)
+
+# Entry box
+tk.Label(card, text="Enter Word", font=("Arial", 10, "bold"), bg="white", fg="#333333").pack(pady=(12, 2))
+entry_word = tk.Entry(card, font=("Arial", 13), width=24, justify="center", bd=1, relief="solid")
+entry_word.insert(0, "Enter word")
+entry_word.pack(pady=5, ipady=6)
+
+# Translated word - big display
+result_label = tk.Label(card, text="translated word", font=("Arial", 16, "bold"), bg="white", fg="#0B6B3A")
+result_label.pack(pady=15)
+
+# Translate button - green + rounded look
+translate_button = tk.Button(root, text="Translate  →", font=("Arial", 12, "bold"), bg="#008751", fg="white", activebackground="#006B40", activeforeground="white", relief="flat", width=20, command=translate, cursor="hand2")
+translate_button.pack(pady=15, ipady=6)
+
+# Footer hint
+hint = tk.Label(root, text="Try: hello, love, water, food, mother", font=("Arial", 9), bg="#FFF8E7", fg="#888888")
+hint.pack()
+
+def clear_placeholder(event):
+    if entry_word.get() == "Enter word":
+        entry_word.delete(0, tk.END)
+        entry_word.config(fg="black")
+
+entry_word.bind("<FocusIn>", clear_placeholder)
+
+root.mainloop()
