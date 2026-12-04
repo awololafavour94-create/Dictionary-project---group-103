@@ -1,59 +1,70 @@
-# Name: Innocent favour etuk
-# Matric Number: BHU/26/04/09/0045
-# GitHub Username: Zerah17
+import tkinter as tk
+from tkinter import ttk
 
-print("WELCOME TO THE ENGLISH TO IBIBIO DICTIONARY")
-
-ibibio = {
-    "hello": "Mọkọ",
-    "goodbye": "Ka idem",
-    "thank you": "Sọsọñọ",
-    "please": "Mbọk",
-    "yes": "Ee",
-    "no": "I-yọ",
-    "water": "Mmọn",
+# Only one word, only Ibibio
+translations = {
+    "hello": "Mesiere",
+    "water": "Mmim",
     "food": "Udia",
-    "book": "N̄wed",
-    "school": "Ufọk ẹkọ",
-    "house": "Ufọk",
-    "love": "Imọ",
+    "house": "Ufok",
+    "man": "Ete",
+    "woman": "Eka",
+    "child": "Nwan",
     "friend": "Ufan",
+    "love": "Ufan",
+    "school": "Ufok nwed",
+    "money": "Ego",
+    "book": "Iwe",
     "mother": "Eka",
     "father": "Ete",
-    "good": "Mfon",
-    "bad": "Idịghe mfon",
-    "beautiful": "Edi mfon",
-    "morning": "Ututu",
-    "night": "Mbubreyo"
+    "sun": "Ufok",
+    "moon": "Osuk",
+    "dog": "Ewo",
+    "cat": "Pusi",
+    "thank you": "Mesiere",
+    "goodbye": "Kaa"
 }
 
-while True:
-    print("\nSelect a language:")
-    print("1. Ibibio")
-    print("Type STOP to exit")
+# Create window
+window = tk.Tk()
+window.title("NAIJA TRANSLATION")
+window.geometry("400x350")
+window.configure(bg="white")
 
-    choice = input("Choose a language: ").lower()
+# Title
+title = tk.Label(window, text="NAIJA TRANSLATION", font=("Arial", 16, "bold"), bg="white")
+title.pack(pady=15)
 
-    if choice == "stop":
-        print("Thank you for using our dictionary!")
-        break
+# Dropdown - ONLY Ibibio
+languages = ["Ibibio"]
+language_var = tk.StringVar()
+language_var.set("Ibibio")
 
-    elif choice == "1":
-        print("\nEnglish to Ibibio selected")
+dropdown = ttk.Combobox(window, textvariable=language_var, values=languages, state="readonly", width=20)
+dropdown.pack(pady=10)
 
-        word = input("Enter an English word: ").lower()
+# Enter word box
+entry = tk.Entry(window, width=30, font=("Arial", 12))
+entry.pack(pady=10)
+entry.insert(0, "Enter word")
 
-        if word == "stop":
-            print("Thank you for using our dictionary!")
-            break
+# Translated word label
+translated_label = tk.Label(window, text="translated word", font=("Arial", 12), bg="white", fg="blue")
+translated_label.pack(pady=10)
 
-        elif word in ibibio:
-            print("Ibibio translation:", ibibio[word])
+# Translate function
+def translate():
+    word = entry.get().strip().lower()
+    language = language_var.get()
 
-        else:
-            print("Sorry, word not available in the dictionary.")
-
+    if word in translations:
+        result = translations[word]
+        translated_label.config(text=result)
     else:
-        print("Invalid choice! Please select 1.")
+        translated_label.config(text="Word not found")
 
-print("Program ended.")
+# Translate button
+button = tk.Button(window, text="Translate", font=("Arial", 12, "bold"), bg="green", fg="white", command=translate)
+button.pack(pady=20)
+
+window.mainloop()
