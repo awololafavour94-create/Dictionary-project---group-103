@@ -1,5 +1,6 @@
-# ENGLISH TO TIV DICTIONARY
+import tkinter as tk
 
+# --- YOUR EXACT DICTIONARY - ENGLISH TO TIV ---
 tiv_dictionary = {
     "water": "Mnger",
     "sun": "Ikyua",
@@ -23,31 +24,59 @@ tiv_dictionary = {
     "friend": "Or u dedoo"
 }
 
-while True:
-    print("\n===== ENGLISH TO TIV DICTIONARY =====")
+# --- WINDOW ---
+root = tk.Tk()
+root.title("NAIJA TRANSLATION")
+root.geometry("450x350")
+root.resizable(False, False)
 
-    english_word = input("Enter an English word: ").lower().strip()
+# Title at top
+title_label = tk.Label(root, text="NAIJA TRANSLATION", font=("Arial", 18, "bold"))
+title_label.pack(pady=(20, 20))
 
-    if english_word in tiv_dictionary:
-        print("Tiv Translation:", tiv_dictionary[english_word])
+# Language label - Tiv only
+lang_label = tk.Label(root, text="English to Tiv", font=("Arial", 13, "bold"))
+lang_label.pack(pady=5)
 
+# Editable text section to input word
+word_entry = tk.Entry(root, font=("Arial", 13), width=28, justify="center")
+word_entry.pack(pady=10)
+word_entry.insert(0, "Enter word")
+
+# Clear placeholder when clicked
+def clear_placeholder(event):
+    if word_entry.get() == "Enter word":
+        word_entry.delete(0, tk.END)
+
+word_entry.bind("<FocusIn>", clear_placeholder)
+
+# Translated word - below the input
+translated_label = tk.Label(root, text="translated word", font=("Arial", 13, "italic"), fg="grey")
+translated_label.pack(pady=10)
+
+# Translate function - same logic as your while loop
+def translate():
+    word = word_entry.get().strip().lower()
+
+    if word == "" or word == "enter word":
+        translated_label.config(text="Please enter a word", fg="red")
+        return
+
+    result = tiv_dictionary.get(word)
+
+    if result:
+        translated_label.config(text=result, fg="black")
     else:
-        print("Sorry, this word is not in the dictionary.")
+        translated_label.config(text="Sorry, this word is not in the dictionary.", fg="red")
 
-        answer = input("Would you like to add this word? (yes/no): ").lower()
+# Translate button - below the translated word
+translate_button = tk.Button(
+    root,
+    text="Translate",
+    command=translate,
+    font=("Arial", 12, "bold"),
+    width=15
+)
+translate_button.pack(pady=15)
 
-        if answer == "yes":
-            tiv_word = input("Enter the Tiv translation: ")
-            tiv_dictionary[english_word] = tiv_word
-            print("New word added successfully!")
-
-    repeat = input("\nWould you like to translate another word? (yes/no): ").lower()
-
-    if repeat == "yes":
-        print("You can enter another word.")
-    elif repeat == "no":
-        print("Thank you for using the Tiv Dictionary!")
-        break
-    else:
-        print("Invalid response. Goodbye!")
-        break
+root.mainloop()
